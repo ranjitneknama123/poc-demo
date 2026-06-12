@@ -15,14 +15,19 @@ import org.testng.annotations.DataProvider;
                 "html:target/cucumber-reports/index.html",
                 "json:target/cucumber-reports/cucumber.json",
                 "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"
-        },
-        tags = "@SmokeTest"
+        }
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
 
     @Override
     @DataProvider(parallel = true)
     public Object[][] scenarios() {
+        System.out.println(
+                "Running with Thread Count = "
+                        + System.getProperty("threadCount"));
+        System.out.println(
+                "Running with tag= "
+                        + System.getProperty("tags"));
         return super.scenarios();
     }
 }
